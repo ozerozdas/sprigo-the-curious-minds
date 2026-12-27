@@ -60,7 +60,7 @@
 
   <div class="card">
     <div class="row">
-      <span class="muted" id="source-status">Trying to load the repository's example tutor…</span>
+      <span class="muted" id="source-status">Trying to load the repository's tutors…</span>
       <select id="tutor-select" class="hidden" aria-label="Tutor in this repository"></select>
     </div>
   </div>
@@ -424,7 +424,7 @@ $("folder-input").addEventListener("change", async (e) => {
   if (!files.length) return;
   const manifests = files.filter((f) => f.name === "sprigo-tutor.json" || f.name === "sprigo-tutor.bundle.json");
   if (!manifests.length) {
-    setError("No sprigo-tutor.json found in the picked folder. Pick the tutor's own folder (for example tutors/moss-the-gardener) or the whole repository folder.");
+    setError("No sprigo-tutor.json found in the picked folder. Pick the tutor's own folder (for example tutors/einstein-the-thinker) or the whole repository folder.");
     status("No tutor manifest in that folder.");
     return;
   }

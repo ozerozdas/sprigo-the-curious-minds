@@ -1,91 +1,114 @@
-# Sprigo tutor template
+# Sprigo — The Curious Minds
 
-An example repository of **format 2 animated SVG tutors** for [Sprigo](https://github.com/ozerozdas/sprigo), with the
-manifest/index schemas, a standalone preview and a dependency-free validator.
+![The Curious Minds](collection/key-art.png)
 
-Sprigo can import tutors straight from a public GitHub repository. This repository is a working starting point: one
-example tutor (`Moss the gardener`), a root index, the JSON Schemas its manifests are written against, a browser preview
-you can open locally, and a validation script that runs in CI.
+An original vintage-encyclopedia universe for [Sprigo](https://github.com/ozerozdas/sprigo), where learning English feels
+like opening a favourite illustrated science book from the 1950s–70s. Five tutors — Albert, Marie, Isaac, Charles and
+Galileo — each live in a plate of the encyclopedia: the Study, the Laboratory, the Orchard, the Greenhouse and the
+Rooftop Observatory. Everything is drawn like a hand-painted gouache plate: delicate ink outlines, warm aged paper,
+muted botanical greens, ochre, burgundy and deep navy, fine hatching and paper grain.
+
+These are **format 2 animated SVG tutors**. Every character has four mouth frames and idle, talking, thinking and
+listening states. Every scene works on its own as an SVG and is also exported as PNG and WebP.
 
 Licence: [MIT](LICENSE).
 
-## The example tutor
+## The cast
 
-**Moss**, a slow-talking greenhouse snail who tends a windowsill herb garden. Every state and mouth frame the app
-drives:
+| | Tutor | In the encyclopedia | Where | Teaches |
+| --- | --- | --- | --- | --- |
+| ![Albert](collection/exports/sheets/einstein-the-thinker.png) | **Albert**, the woolly-haired professor | the gentle thinker in a burgundy cardigan, pipe in hand | the **Study**: chalkboard with E=mc², evening window, pendulum clock, books and an oil lamp | imagining ("what if", if/would), clocks and time, explaining ideas step by step, why questions |
+| ![Marie](collection/exports/sheets/curie-the-explorer.png) | **Marie**, the calm explorer | the determined scientist in a navy dress | the **Laboratory**: cool daylight from a tall window, flasks and shelves, a faint green glow | lab instructions and imperatives, describing materials, a past life story, patience and practice |
+| ![Isaac](collection/exports/sheets/newton-the-observer.png) | **Isaac**, the patient observer | the long-haired observer in an ochre period coat | the **Orchard**: apple tree, prism rainbow, reflecting telescope, bright day | cause and effect, everyday physics, why and how questions, light and colour |
+| ![Charles](collection/exports/sheets/darwin-the-naturalist.png) | **Charles**, the wandering naturalist | the bald, white-bearded naturalist in a green Victorian coat | the **Greenhouse**: ferns, specimen box, finches, soft morning light | animals and nature vocabulary, describing differences, a travel diary in the past |
+| ![Galileo](collection/exports/sheets/galileo-the-stargazer.png) | **Galileo**, the bright-eyed stargazer | the bearded astronomer in a burgundy-ochre robe and cap | the **Rooftop Observatory**: deep night, the moon, Jupiter and its four moons, an armillary sphere | the night sky, comparisons, telling the time and planning, arguing politely |
 
-![Moss model sheet](preview/exports/moss-the-gardener-sheet.png)
+The scenes, one per tutor:
 
-His scene, a greenhouse window at night:
+| Study | Laboratory | Orchard | Greenhouse | Rooftop Observatory |
+| --- | --- | --- | --- | --- |
+| ![](collection/exports/scenes/einstein-the-thinker.webp) | ![](collection/exports/scenes/curie-the-explorer.webp) | ![](collection/exports/scenes/newton-the-observer.webp) | ![](collection/exports/scenes/darwin-the-naturalist.webp) | ![](collection/exports/scenes/galileo-the-stargazer.webp) |
 
-![Moss's scene](preview/exports/moss-the-gardener-scene.webp)
-
-The images in `preview/exports/` are static renders of the tutor's SVGs for this README; the app uses only the files
-under `tutors/`.
+The visual rules are in the [art bible](collection/ART_BIBLE.md): palette, gouache and hatching, ink outlines,
+character construction, mouth-frame and state conventions, scene composition and lighting, and the originality
+guardrails.
 
 ## Quick start
 
-1. Click **Use this template → Create a new repository** on GitHub and make the new repository **public**.
-2. Copy `tutors/moss-the-gardener` to `tutors/<your-slug>`, edit its `sprigo-tutor.json` and art, and list the folder
-   in `sprigo-tutors.json` (details in [Build your own tutor](#build-your-own-tutor)).
-3. Run `node scripts/validate.mjs`, push, and paste your repository URL into Sprigo under
+1. Push this repository to a **public** GitHub repository.
+2. Run `node scripts/validate.mjs`, then paste the repository URL into Sprigo under
    **My tutors → Import a tutor → From a repo**.
-4. Set a description and the **`sprigo-tutor`** topic on the new repository — GitHub doesn't copy them from a template
-   (see [After creating a repository from this template](#after-creating-a-repository-from-this-template)) — so others
-   can find it: [all repositories tagged `sprigo-tutor`](https://github.com/topics/sprigo-tutor).
+3. Add the **`sprigo-tutor`** topic to the repository (About → ⚙ → Topics) so others can find it:
+   [all repositories tagged `sprigo-tutor`](https://github.com/topics/sprigo-tutor).
 
 ## What is in here
 
 ```
-sprigo-tutors.json                     index: the tutors in this repository
-tutors/moss-the-gardener/
+sprigo-tutors.json                     index: the five tutors of the collection
+tutors/<slug>/
   sprigo-tutor.json                    manifest (format 2)
-  character.svg                        animated character (200×200 viewBox, mouth frames, states)
-  scene.svg                            animated scene (stateless)
-schema/
-  sprigo-tutor.schema.json             JSON Schema for sprigo-tutor.json, from Sprigo's Zod schema
-  sprigo-tutors.schema.json            JSON Schema for sprigo-tutors.json
+  character.svg                        animated character (200×200 viewBox, mouth frames 0–3, four states)
+  scene.svg                            animated scene (400×300, stateless)
+art-src/
+  lib.mjs                              palette, gouache wobble, ink-outlined shapes, limbs and mitts, eyes, mouth frames,
+                                       thought medallion, sound-lines, hatching, stipple, grain, foxing, scene kit
+  characters/*.mjs, scenes/*.mjs       one source file per character and per location
+  collection.mjs, keyart.mjs           tutor ↔ location pairing; the key art
+collection/
+  ART_BIBLE.md                         the art direction rules
+  key-art.svg / .png                   1280×640 key art
+  exports/scenes/*.png / *.webp        1600×1200 raster scenes
+  exports/sheets/*.png                 model sheets: every state and mouth frame
+scripts/build-art.mjs                  art-src → tutors/*/character.svg, scene.svg, key art (no dependencies)
+scripts/export-art.mjs                 raster exports with headless Chrome (+ WebP with ImageMagick)
+schema/                                JSON Schemas for sprigo-tutor.json and sprigo-tutors.json
 preview/index.html                     standalone preview (no dependencies, no build step)
-preview/exports/                       static PNG/WebP renders of the example tutor, used by this README
 scripts/validate.mjs                   dependency-free validator (Node)
-.github/workflows/validate.yml         CI: runs the validator on every push and pull request
+.github/workflows/validate.yml         CI: checks the generated art is up to date, then runs the validator
 .github/social-preview.svg / .png      GitHub social preview card (upload the PNG in Settings → Social preview)
 ```
 
-## After creating a repository from this template
+## Working on the art
 
-GitHub copies only the files from a template, not its description, topics or website. Set them once on your new
-repository (Settings → General / the ⚙ next to "About"), or with the GitHub CLI:
+The SVGs in `tutors/` are generated, so edit `art-src/` and rebuild:
 
-```sh
-gh repo edit <owner>/<repo> \
-  --description "<Tutor name> — animated tutor for Sprigo (format 2)" \
-  --homepage "https://github.com/ozerozdas/sprigo" \
-  --add-topic sprigo --add-topic sprigo-tutor --add-topic ai-tutor --add-topic language-learning
+```bash
+node scripts/build-art.mjs     # writes every character.svg, scene.svg and the key art
+node scripts/validate.mjs      # Sprigo's contract and sanitizer rules
+node scripts/export-art.mjs    # PNG/WebP scenes, model sheets, key-art PNG (needs Chrome; WebP needs `magick`)
 ```
 
-Don't add `template` or `sprigo-template`; those belong to this template only. The social preview image isn't copied
-either: upload `.github/social-preview.png` (or your own) under Settings → Social preview.
+The build is deterministic: seeded randomness for stars, wobbled gouache edges, foxing blotches and paper grain.
+Rebuilding without changes produces no diff, and CI fails if the committed SVGs are out of date.
 
 ## Build your own tutor
 
-1. Copy the example folder: `tutors/moss-the-gardener` → `tutors/<your-slug>`. The slug is lowercase letters, digits and
-   single hyphens (`yes`/`no` — no spaces, no underscores), max 64 characters.
+To add a club member in the same style, follow
+[Adding a character or a location](collection/ART_BIBLE.md#adding-a-character-or-a-location) in the art bible. To
+hand-draw a tutor instead:
+
+1. Copy a tutor folder, for example `tutors/einstein-the-thinker` → `tutors/<your-slug>`. The slug is lowercase letters,
+   digits and single hyphens (`yes`/`no` — no spaces, no underscores), max 64 characters.
 2. Edit `sprigo-tutor.json`:
    - `id` must match your folder name (unique in this repository) and `version` is semver (`1.0.0`).
-   - `name`, `gender` (`f`/`m`), `color` (hex like `#2f80ed`), `kokoroVoice` (one of the app's Kokoro voices, matching
-     the gender — e.g. `am_michael`, `af_heart`), `persona` (max 1500 characters), `topics` (1–6) and optional `story`.
+   - `name`, `gender` (`f`/`m`), `color` (hex like `#7E2E35`), `kokoroVoice` (one of the app's Kokoro voices, matching
+     the gender — e.g. `am_michael`, `bf_emma`), `persona` (max 1500 characters), `topics` (1–6) and optional `story`.
    - `art.character` / `art.scene` are paths **relative to your tutor folder**: `character.svg`, `scene.svg`, `bg.png`…
      No `..`, no leading `/`, no URLs, no backslashes, no query/fragment. `character` must be `.svg`; `scene` may be
      `.svg`, `.png` or `.webp`.
-3. Draw and animate the art (see the contract below). The example shows every feature: a blink keyframe, four mouth
-   frames, `idle` / `thinking` / `listening` parts, CSS that honours reduced motion, and a stateless animated scene.
+3. Draw and animate the art (see the contract below). Every tutor here uses every feature:
+   - a blink keyframe;
+   - four mouth frames;
+   - `idle` / `talking` / `thinking` / `listening` parts;
+   - `:host` state styling;
+   - CSS that honours reduced motion;
+   - a stateless animated scene.
 4. Add your folder to the root `sprigo-tutors.json`:
 
    ```json
    {
      "format": 2,
-     "tutors": ["tutors/moss-the-gardener", "tutors/your-slug"]
+     "tutors": ["tutors/einstein-the-thinker", "tutors/your-slug"]
    }
    ```
 
@@ -201,7 +224,7 @@ The full specification is in Sprigo's `docs/TUTOR_SPEC.md`. The short version:
   required; `3` is optional. The app shows only the frame matching the host's `data-mouth="0..3"`.
 - **State parts (optional extra art):** elements with `data-when="idle"`, `"talking"`, `"thinking"` or `"listening"`.
   The app shows only the matching part (and falls back to `idle` when the SVG has none for the current state). Use these
-  for things that should appear only in a state — the example's thought bubble and listening waves.
+  for things that should appear only in a state — the thought medallion and the sound-lines here.
 - **Do not try to style the host itself.** The app sets `data-state="idle|talking|thinking|listening"`,
   `data-mouth="0..3"` and `data-reduced` (empty, when reduced motion is on) on the host element. Author selectors may
   only target the host as a leading `:host` / `:host(...)` compound followed by a descendant or child combinator —
@@ -217,7 +240,8 @@ The full specification is in Sprigo's `docs/TUTOR_SPEC.md`. The short version:
   `data-reduced` is set.
 - **No scripts or active content:** `<script>`, `<foreignObject>`, `<iframe>`, `<object>`, `<embed>`, `<audio>`,
   `<video>`, `<link>`, `<meta>`, `<base>`, forms, `<a>` (children are kept) are removed; every `on*` attribute is
-  removed; `href`, `xlink:href` and `src` may only start with `#`.
+  removed; `href`, `xlink:href` and `src` may only start with `#`. SVG filters are not part of the art style either:
+  the texture is built from patterns and shapes.
 - State values the app currently sends are `idle`, `talking` and `thinking`; `listening` is part of the same contract
   (the renderer and the preview support it) for screens or tools that drive it.
 - Mouth output comes from the app's voice analyser (`onMouth`), mapped by `amplitudeToMouth` to 0–3 clamped to the
@@ -250,18 +274,18 @@ The full specification is in Sprigo's `docs/TUTOR_SPEC.md`. The short version:
 ```json
 {
   "format": 2,
-  "id": "moss-the-gardener",
+  "id": "einstein-the-thinker",
   "version": "1.0.0",
-  "name": "Moss",
+  "name": "Albert",
   "gender": "m",
-  "color": "#4f8a5b",
+  "color": "#7E2E35",
   "kokoroVoice": "am_michael",
-  "persona": "Moss is a slow-talking greenhouse snail who tends a tiny herb garden on the windowsill…",
+  "persona": "Albert is the gentle, woolly-haired professor of the Curious Minds' Study, where the chalkboard is always covered in half-finished ideas…",
   "topics": [
-    { "id": "garden", "goal": "plan a small herb garden for a windowsill and talk about what each plant needs" }
+    { "id": "imagining", "goal": "imagine a 'what if' situation and describe it with if and would" }
   ],
   "story": [
-    { "level": 1, "text": "Moss says he once carried a whole lettuce leaf across the greenhouse on his back." }
+    { "level": 1, "text": "Albert says he does his best thinking with his eyes closed and a pencil in his hand, in case an idea falls out." }
   ],
   "art": { "character": "character.svg", "scene": "scene.svg" }
 }

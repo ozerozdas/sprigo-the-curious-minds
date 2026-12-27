@@ -1,4 +1,10 @@
 {
   "format": 2,
-  "tutors": ["tutors/moss-the-gardener"]
+  "tutors": [
+    "tutors/einstein-the-thinker",
+    "tutors/curie-the-explorer",
+    "tutors/newton-the-observer",
+    "tutors/darwin-the-naturalist",
+    "tutors/galileo-the-stargazer"
+  ]
 }
