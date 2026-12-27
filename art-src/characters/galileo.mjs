@@ -16,9 +16,11 @@ const ROBE_LIGHT = "#C47C4E";
 const OCHRE = C.ochre;
 const OCHRE_LIGHT = C.ochreLight;
 const OCHRE_DEEP = C.ochreDeep;
-const BEARD = "#B98E73"; // reddish-grey
-const BEARD_DARK = "#8E6752";
-const BEARD_LIGHT = "#D9BFA6";
+const BEARD = "#B0795A"; // full beard: reddish-brown, greying
+const BEARD_DARK = "#7D5340";
+const BEARD_LIGHT = "#D4A989";
+const BEARD_GREY = "#D6CCBC"; // pale grey streaks through the beard
+const MOUST = "#C08B69";
 const GREY = "#B7AEA2"; // short grey temple hair and brows
 const GREY_DARK = "#857C72";
 const CAP = C.navyDeep;
@@ -26,8 +28,9 @@ const CAP_LIGHT = C.navyLight;
 
 const ROBE_PATH = wobble("M77 100 Q100 89 123 100 L132 116 Q137 142 136 177 Q100 187 64 177 Q63 142 68 116 Z", 13, 0.8);
 const FACE = wobble("M100 26 C118 26 129 41 129 60 C129 80 117 99 100 99 C83 99 71 80 71 60 C71 41 82 26 100 26 Z", 17, 0.6);
-// A horseshoe beard: sideburns along the cheeks and a full round chin, with a clear window for the mouth frames.
-const BEARD_PATH = "M74 56 C68 70 69 88 77 100 C84 108 92 112 100 112 C108 112 116 108 123 100 C131 88 132 70 126 56 L118 56 C119 66 119 76 116 84 C112 92 106 96.5 100 96.5 C94 96.5 88 92 84 84 C81 76 81 66 82 56 Z";
+// A full, rounded beard covering the lower face from the cheeks below the cheekbones to a soft tip below the chin;
+// the mouth frames sit on it under the moustache, over a darker shadow patch.
+const BEARD_PATH = wobble("M74 67 C66.5 78 67 93 75 102 C81 109.5 90.5 114 100 115 C109.5 114 119 109.5 125 102 C133 93 133.5 78 126 67 C121 73 113 76.6 100 77.2 C87 76.6 79 73 74 67 Z", 23, 1);
 const CAP_CROWN = wobble("M72 33 C68 17 82 7 100 7 C118 7 132 17 128 33 C118 27 82 27 72 33 Z", 19, 0.7);
 const CAP_BAND = "M70 30 Q100 23 130 30 L130 38 Q100 31 70 38 Z";
 
@@ -72,26 +75,38 @@ ${ink([P(FACE, SKIN)], { w: 1.8 })}
 <path d="M70 62 Q72 40 88 27 L80 31 Q66 46 70 62 Z" fill="${SKIN_SHADE}" opacity="0.5"/>
 <path d="M108 24 L132 28 L132 102 L112 102 Q120 70 108 24 Z" fill="url(#gg-hatch)" opacity="0.3"/>
 </g>
-<circle class="cheek" cx="83" cy="69" r="4" fill="${C.rose}" opacity="0.5"/>
-<circle class="cheek" cx="117" cy="69" r="4" fill="${C.rose}" opacity="0.5"/>
+<circle class="cheek" cx="82.6" cy="66.2" r="3.8" fill="${C.rose}" opacity="0.5"/>
+<circle class="cheek" cx="117.4" cy="66.2" r="3.8" fill="${C.rose}" opacity="0.5"/>
 ${eye(90.5, 57, { rx: 6.6, ry: 7.8, pupil: 4.2, look: [0.9, 1.5], side: "l" })}
 ${eye(109.5, 57, { rx: 6.6, ry: 7.8, pupil: 4.2, look: [0.9, 1.5], side: "r" })}
 <g class="brow brow-l"><path d="M80.4 45.4 Q88.6 37.8 97.6 42.4" fill="none" stroke="${C.ink}" stroke-width="4.4" stroke-linecap="round"/><path d="M80.4 45.4 Q88.6 37.8 97.6 42.4" fill="none" stroke="${GREY}" stroke-width="2.2" stroke-linecap="round"/></g>
 <g class="brow brow-r"><path d="M102.4 42.4 Q111.4 37.8 119.6 45.4" fill="none" stroke="${C.ink}" stroke-width="4.4" stroke-linecap="round"/><path d="M102.4 42.4 Q111.4 37.8 119.6 45.4" fill="none" stroke="${GREY}" stroke-width="2.2" stroke-linecap="round"/></g>
 ${ink([P("M100 55 C104.6 55 107 60.6 106 65.4 Q103 71.4 97.6 68.4 Q92.6 64.4 95.6 59.4 Q96.8 55.6 100 55 Z", SKIN_SHADE)], { w: 1.5 })}
 <path d="M96.8 58.4 Q98.6 56.4 101.4 57.4" fill="none" stroke="${C.cream}" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-${ink([P("M73 35 C67 42 67 52 72 60 L82 58 C77 52 75 44 77 35 Z", GREY), P("M127 35 C133 42 133 52 128 60 L118 58 C123 52 125 44 123 35 Z", GREY)], { w: 1.6 })}
-<path d="M72 42 Q70 50 74 56 M128 42 Q130 50 126 56" fill="none" stroke="${GREY_DARK}" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+${ink([P("M73.4 35 C68.4 39 67 46 68.8 53.4 C71.6 52 75 51.8 78.4 52.8 C76 47.4 75 41.6 77 35 Z", GREY), P("M126.6 35 C131.6 39 133 46 131.2 53.4 C128.4 52 125 51.8 121.6 52.8 C124 47.4 125 41.6 123 35 Z", GREY)], { w: 1.6 })}
+<path d="M71.8 40.6 Q70.2 46 71.6 51.6 M128.2 40.6 Q129.8 46 128.4 51.6" fill="none" stroke="${GREY_DARK}" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
 ${ink([P(BEARD_PATH, BEARD)], { w: 1.8 })}
 <g clip-path="url(#gg-beard)">
-<path d="M108 54 L134 60 L132 114 L106 114 Q118 86 108 54 Z" fill="${BEARD_DARK}" opacity="0.42"/>
-<path d="M76 74 Q76 92 86 103" fill="none" stroke="${BEARD_LIGHT}" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
-<path d="M88 98 Q92 104 98 107 M112 98 Q108 104 102 107 M85 84 Q88 89 92 91" fill="none" stroke="${BEARD_DARK}" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+<path d="M106 60 L140 68 L136 124 L104 124 Q118 92 106 60 Z" fill="${BEARD_DARK}" opacity="0.42"/>
+<path d="M75 80 Q76 95 85 105" fill="none" stroke="${BEARD_LIGHT}" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+<g fill="none" stroke="${BEARD_GREY}" stroke-linecap="round" opacity="0.7">
+<path d="M84 82 Q80.6 90 83.6 99" stroke-width="1.6"/>
+<path d="M93.6 85 Q91.6 96 95.6 107" stroke-width="1.3"/>
+<path d="M105.6 86 Q105.6 99 101.6 111" stroke-width="1.8"/>
+<path d="M116 83 Q119 91 115.6 101" stroke-width="1.3"/>
+<path d="M121.6 84 Q124.4 89 120.6 96" stroke-width="1.2"/>
+<path d="M99.4 99 Q99 104 100.6 107" stroke-width="1.2"/>
+</g>
+<g fill="none" stroke="${BEARD_DARK}" stroke-width="1.1" stroke-linecap="round" opacity="0.7">
+<path d="M78.6 88 Q79.6 96 85.6 103"/><path d="M89 103 Q93 108 98 110.4"/><path d="M111 101 Q107 106 102 107"/><path d="M94 90 Q97 93 102 92.6"/>
+</g>
 </g>
 <path d="${BEARD_PATH}" fill="none" stroke="${C.ink}" stroke-width="1.8" stroke-linejoin="round"/>
-${ink([P("M100 70.6 C93 68.8 83 70.6 76.6 76.4 C82 81 92.6 80.8 100 77.2 Z", BEARD), P("M100 70.6 C107 68.8 117 70.6 123.4 76.4 C118 81 107.4 80.8 100 77.2 Z", BEARD)], { w: 1.6 })}
-<path d="M96 72.8 Q88 73.2 82.6 76.6 M104 72.8 Q112 73.2 117.4 76.6" fill="none" stroke="${BEARD_DARK}" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-${mouthFrames(100, 80.8, { w: 8 })}
+<ellipse cx="100" cy="86" rx="11.4" ry="8.4" fill="${BEARD_DARK}" opacity="0.6"/>
+${ink([P("M100 70.6 C94 68.4 83.6 70 75 77.8 C81 82.6 93 82.4 100 79 Z", MOUST), P("M100 70.6 C106 68.4 116.4 70 125 77.8 C119 82.6 107 82.4 100 79 Z", MOUST)], { w: 1.6 })}
+<path d="M96 73.4 Q88 73.8 82 77.2 M104 73.4 Q112 73.8 118 77.2" fill="none" stroke="${BEARD_DARK}" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+<path d="M88 72.4 Q84 73.2 80.6 75.8" fill="none" stroke="${BEARD_LIGHT}" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+${mouthFrames(100, 83.4, { w: 6.6 })}
 ${ink([P(CAP_CROWN, CAP)], { w: 2 })}
 <path d="M82 17 Q94 11.6 108 12.4" fill="none" stroke="${CAP_LIGHT}" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
 <path d="M88 24.6 Q98 21.6 112 24" fill="none" stroke="${CAP_LIGHT}" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>

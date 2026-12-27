@@ -1,25 +1,24 @@
-// Albert — "the Thinker": the woolly-haired professor of the Curious Minds' Study.
-// Silhouette: a wild white hair halo, a big walrus moustache, a burgundy cardigan with a pipe in one hand.
+// Albert — "the Thinker": the wild-haired professor of the Curious Minds' Study.
+// Silhouette: a high bare forehead with a receding hairline, wispy white tufts bursting from the sides and back of
+// the head, thin flyaway strands on top, a bushy drooping grey-white moustache, a burgundy cardigan and a pipe.
 // Prop: a wooden pipe with a curl of smoke. Thought icon: light cone and E=mc².
 import {
-  C, FONT, P, E, O, R, L, ink, limb, mitt, eye, mouthFrames, clubBadge, characterCss,
+  C, FONT, P, E, O, R, ink, limb, mitt, eye, mouthFrames, clubBadge, characterCss,
   thoughtOrb, signalWaves, wobble, svgDoc, r1,
 } from "../lib.mjs";
 
 const SKIN = C.skin;
 const SKIN_SHADE = C.skinShade;
 const HAIR = C.cream;
+const BROW = "#E7E0D0"; // grey-white, a touch darker than the hair so busy brows read apart from it
 const CARDIGAN = C.burgundy;
 const CARDIGAN_DARK = C.burgundyDark;
 const PIPE_WOOD = "#6F3B30"; // burgundy-brown briar bowl between burgundy and woodDark
 const PIPE_STEM = "#8A5A34"; // warmer briar stem so it separates from the cardigan
 
 const TORSO = wobble("M77 98 Q100 88 123 98 L132 116 Q134 134 131 151 Q100 157 69 151 Q66 134 68 116 Z", 5, 0.8);
-const FACE = wobble("M100 28 C118 28 128 42 128 60 C128 78 116 91 100 91 C84 91 72 78 72 60 C72 42 82 28 100 28 Z", 7, 0.6);
-const HAIR_BACK = wobble(
-  "M99 13 C104 6 114 6 118 12 C126 8 135 14 135 22 C143 24 147 33 144 41 C150 46 149 56 144 60 C147 68 141 76 133 75 L67 75 C59 76 53 68 56 60 C51 56 50 46 56 41 C53 33 57 24 65 22 C65 14 74 8 82 12 C86 6 96 6 99 13 Z",
-  9, 0.9,
-);
+// Larger face than before: the head reads as a face first, with an open forehead all the way up to the crown.
+const FACE = wobble("M100 24 C118 24 132 38.5 132 58.5 C132 78.5 118 94 100 94 C82 94 68 78.5 68 58.5 C68 38.5 82 24 100 24 Z", 7, 0.5);
 
 export default function einstein() {
   const legs = `<g>
@@ -51,31 +50,50 @@ ${clubBadge(113, 112, 5.2)}
 </g>`;
 
   const head = `<g class="head">
-${ink([P(HAIR_BACK, HAIR)], { w: 2 })}
-<path d="M58 54 Q56 42 62 32 Q61 46 66 58 Z" fill="${C.paperShade}" opacity="0.7"/>
-<path d="M84 16 Q90 21 86 27 M112 15 Q108 22 113 27 M66 31 Q74 30 78 25 M127 36 Q134 42 131 49 M60 64 Q66 62 71 66 M140 62 Q134 60 129 65" fill="none" stroke="${C.ink}" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
-${ink([E(69, 62, 5.2, 6.8, SKIN), E(131, 62, 5.2, 6.8, SKIN)], { w: 1.6 })}
-<path d="M68 59 Q71 62 69 65 M132 59 Q129 62 131 65" fill="none" stroke="${SKIN_SHADE}" stroke-width="1.3" stroke-linecap="round"/>
+${ink([
+    // Wild, asymmetrical white locks bursting from the temples, above the ears and at the nape: rounded, wavy
+    // outer edges with curled wispy tails (never a closed ring). Their bases are tucked under the face oval.
+    P("M80 47 C74 40 66 34 58 33 C50 32 44 36 43 42 C42 46 44 49 47 51 C44 55 44 60 48 63 C52 60 56 57 60 56 C64 55 68 55 72 56 C75 54 78 51 80 47 Z", HAIR),
+    P("M81 58 C72 54 60 54 51 58 C46 61 44 66 46 71 C48 68 51 67 54 68 C52 73 54 79 59 83 C60 78 62 74 66 72 C71 69 77 64 81 58 Z", HAIR),
+    P("M76 74 C68 76 60 81 54 90 C60 88 67 87 74 88 C80 85 83 80 83 74 Z", HAIR),
+    P("M120 45 C125 37 132 30 141 28 C148 27 153 32 154 38 C155 43 153 47 150 50 C153 54 152 60 147 64 C143 59 138 56 132 55 C128 53 124 49 120 45 Z", HAIR),
+    P("M119 58 C128 54 139 54 147 59 C152 62 154 67 151 72 C149 69 146 68 143 69 C145 74 143 79 138 83 C137 78 135 75 131 73 C126 70 121 65 119 58 Z", HAIR),
+    P("M122 76 C130 78 137 82 143 90 C137 88 130 87 123 88 C118 84 116 80 116 76 Z", HAIR),
+  ], { w: 1.8 })}
+<path d="M66 72 C62 74 59 78 57 81 M133 74 C136 77 137 79 137.5 81.5 M124 86 C130 86 136 87 140 88" fill="none" stroke="${C.paperShade}" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+<path d="M78 45 C72 40 64 36 57 36 M66 43 C60 41 54 40 48 43 M76 60 C68 58 58 59 50 62 M74 66 C68 66 62 69 58 74 M80 79 C72 80 64 84 58 88 M123 44 C128 38 134 33 141 32 M128 49 C134 46 140 41 147 36 M124 60 C132 58 140 59 146 62 M126 66 C131 68 134 73 136 78 M120 79 C127 80 134 84 139 88" fill="none" stroke="${C.ink}" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+${ink([
+    // A few thin flyaway strands on an otherwise bare crown.
+    P("M94 27 C91 21 85 18 79 19 C85 19 91 22 97 28 Z", HAIR),
+    P("M100 25 C99 19 102 14 107 12 C104 16 104 21 105 26 Z", HAIR),
+    P("M106 27 C109 22 115 19 121 20 C115 21 110 24 108 29 Z", HAIR),
+  ], { w: 1.4 })}
+<path d="M102 24 C101.6 19 103 16 105 14" fill="none" stroke="${C.ink}" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+${ink([E(67, 63, 5.2, 7, SKIN), E(133, 63, 5.2, 7, SKIN)], { w: 1.6 })}
+<path d="M65.6 60 Q69 63 67 66.6 M134.4 60 Q131 63 133 66.6" fill="none" stroke="${SKIN_SHADE}" stroke-width="1.3" stroke-linecap="round"/>
 ${ink([P(FACE, SKIN)], { w: 1.8 })}
 <g clip-path="url(#ae-face)">
-<path d="M70 62 Q72 40 88 29 L80 33 Q66 46 70 62 Z" fill="${SKIN_SHADE}" opacity="0.55"/>
-<path d="M108 26 L132 30 L132 94 L112 94 Q120 70 108 26 Z" fill="url(#ae-hatch)" opacity="0.32"/>
+<path d="M69 60 Q71 38 87 27 L79 31 Q66 45 69 60 Z" fill="${SKIN_SHADE}" opacity="0.5"/>
+<path d="M110 24 L136 30 L136 98 L112 98 Q122 70 110 24 Z" fill="url(#ae-hatch)" opacity="0.3"/>
 </g>
-<circle class="cheek" cx="85" cy="71" r="4.2" fill="${C.rose}" opacity="0.5"/>
-<circle class="cheek" cx="115" cy="71" r="4.2" fill="${C.rose}" opacity="0.5"/>
-${eye(90, 58.5, { rx: 6.4, ry: 7.4, pupil: 3.8, look: [0.6, 1.2], side: "l" })}
-${eye(110, 58.5, { rx: 6.4, ry: 7.4, pupil: 3.8, look: [0.6, 1.2], side: "r" })}
-<g class="brow brow-l"><path d="M81 46 Q89 40 97 45" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><path d="M81 46 Q89 40 97 45" fill="none" stroke="${HAIR}" stroke-width="2.8" stroke-linecap="round"/></g>
-<g class="brow brow-r"><path d="M103 45 Q111 40 119 46" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><path d="M103 45 Q111 40 119 46" fill="none" stroke="${HAIR}" stroke-width="2.8" stroke-linecap="round"/></g>
-${ink([P("M100 56 C104 56 106 61 105 65 Q102 70 97 67 Q93 63 96 59 Q97 56 100 56 Z", SKIN_SHADE)], { w: 1.5 })}
-<path d="M97 58 Q99 56 101 57" fill="none" stroke="${C.cream}" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-${ink([P("M74 46 Q68 32 80 24 Q82 30 88 28 Q86 36 94 34 Q88 44 78 48 Z", HAIR)], { w: 1.6 })}
-${ink([P("M126 46 Q132 32 120 24 Q118 30 112 28 Q114 36 106 34 Q112 44 122 48 Z", HAIR)], { w: 1.6 })}
-${ink([P("M92 28 Q100 20 108 28 Q104 32 100 30 Q96 32 92 28 Z", HAIR)], { w: 1.5 })}
-${ink([P("M73 56 Q64 53 62 60 Q66 65 73 62 Z", HAIR), P("M127 56 Q136 53 138 60 Q134 65 127 62 Z", HAIR)], { w: 1.5 })}
-${ink([P("M100 71 C93 66 81 67 72 75 C80 79 92 79 100 76 Z", HAIR), P("M100 71 C107 66 119 67 128 75 C120 79 108 79 100 76 Z", HAIR)], { w: 1.6 })}
-<path d="M100 71.6 V76" fill="none" stroke="${C.ink}" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-${mouthFrames(100, 79, { w: 7.6 })}
+${ink([P("M76 38 C70 42 67 48 66 56 C68 50 72 45 79 43 C78 41 77 39 76 38 Z", HAIR), P("M124 38 C130 42 133 48 134 56 C132 50 128 45 121 43 C122 41 123 39 124 38 Z", HAIR)], { w: 1.5 })}
+<path d="M86 32.5 Q100 28.5 114 32.5 M89 37.2 Q100 34.4 111 37.6 M93 42 Q100 40.4 107 42.6" fill="none" stroke="${SKIN_SHADE}" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+<circle class="cheek" cx="78.6" cy="68.4" r="4" fill="${C.rose}" opacity="0.5"/>
+<circle class="cheek" cx="121.4" cy="68.4" r="4" fill="${C.rose}" opacity="0.5"/>
+<ellipse cx="88.5" cy="69.2" rx="6.8" ry="2.8" fill="${SKIN_SHADE}" opacity="0.32"/>
+<ellipse cx="111.5" cy="69.2" rx="6.8" ry="2.8" fill="${SKIN_SHADE}" opacity="0.32"/>
+<path d="M82.4 68.8 Q88.5 73.4 94.6 68.8 M105.4 68.8 Q111.5 73.4 117.6 68.8" fill="none" stroke="${SKIN_SHADE}" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+${eye(88.5, 58, { rx: 7, ry: 7.7, pupil: 4, look: [0.6, 1.2], side: "l" })}
+${eye(111.5, 58, { rx: 7, ry: 7.7, pupil: 4, look: [0.6, 1.2], side: "r" })}
+${ink([P("M100 59 C104.6 59 107.4 63.2 106.6 67.8 C105.8 72 102.6 73.8 100 73.8 C97.4 73.8 94.2 72 93.4 67.8 C92.6 63.2 95.4 59 100 59 Z", SKIN_SHADE)], { w: 1.6 })}
+<path d="M97 62.2 Q99 59.8 102 61" fill="none" stroke="${C.cream}" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+<g class="brow brow-l"><path d="M97.4 48.4 Q89 44.4 79.6 51.4" fill="none" stroke="${C.ink}" stroke-width="6.8" stroke-linecap="round"/><path d="M97.4 48.4 Q89 44.4 79.6 51.4" fill="none" stroke="${BROW}" stroke-width="4.2" stroke-linecap="round"/></g>
+<g class="brow brow-r"><path d="M102.6 48.4 Q111 44.4 120.4 51.4" fill="none" stroke="${C.ink}" stroke-width="6.8" stroke-linecap="round"/><path d="M102.6 48.4 Q111 44.4 120.4 51.4" fill="none" stroke="${BROW}" stroke-width="4.2" stroke-linecap="round"/></g>
+${ink([P("M100 72.6 C92 69.5 80 70.5 69 81 C75 83.6 84 82.4 92 79.8 C96 78.4 98.8 76.8 100 75.4 Z", HAIR), P("M100 72.6 C108 69.5 120 70.5 131 81 C125 83.6 116 82.4 108 79.8 C104 78.4 101.2 76.8 100 75.4 Z", HAIR)], { w: 1.8 })}
+<path d="M96 78.4 C89 80.4 82 82 76 81.6 M104 78.4 C111 80.4 118 82 124 81.6" fill="none" stroke="${C.paperShade}" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<path d="M96 73.6 C90 73.8 82 76.6 75 80.6 M93.6 77.2 C88 78.2 82 80.2 77 82 M104 73.6 C110 73.8 118 76.6 125 80.6 M106.4 77.2 C112 78.2 118 80.2 123 82" fill="none" stroke="${C.ink}" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<path d="M100 72.8 V75.6" fill="none" stroke="${C.ink}" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+${mouthFrames(100, 82, { w: 7 })}
 </g>`;
 
   // The pipe and the arm holding it are present in every state.
